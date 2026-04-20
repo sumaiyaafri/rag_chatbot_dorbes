@@ -11,6 +11,8 @@ from app.core.config import settings
 from app.core.logger import logger
 from app.db.connection import db_client
 
+from app.api.endpoint.user_registration import router as user_registration_router
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info(f"Starting up {settings.APP_NAME} in {settings.ENVIRONMENT} mode...")
@@ -135,7 +137,8 @@ def create_app() -> FastAPI:
         )
         return JSONResponse(status_code=status_code, content=payload.model_dump(exclude_none=True))
 
-
+    # Include API routers
+    app.include_router(user_registration_router, prefix="/api/v1/users", tags=["User Registration"])
     return app
 
 app = create_app()

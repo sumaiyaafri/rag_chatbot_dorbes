@@ -5,3 +5,4 @@ pydantic_settings
 python-dotenv
 motor
 python-multipart
+bcrypt
