@@ -5,4 +5,10 @@ pydantic_settings
 python-dotenv
 motor
 python-multipart
-bcrypt
+langchain
+langchain-community
+langchain-chroma
+langchain-openai
+chromadb
+pypdf
+

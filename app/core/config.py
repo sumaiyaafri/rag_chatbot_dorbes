@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     """
     Application Settings configured via environment variables.
     """
-    APP_NAME: str = Field(default="curd", description="Name of the application")
+    APP_NAME: str = Field(default="dorbes", description="Name of the application")
     ENVIRONMENT: Literal["development", "production", "testing"] = Field(default="development")
     LOG_LEVEL: Literal["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG", "NOTSET"] = Field(default="INFO")
     
@@ -18,8 +18,9 @@ class Settings(BaseSettings):
     
     EXPOSE_DOCS: bool = Field(default=True)
     MONGO_DB_CONNECTION_STRING: SecretStr = Field(default=SecretStr(""))
-    DATABASE_NAME: str = Field(default="curd")
+    DATABASE_NAME: str = Field(default="dorbes")
     APP_VERSION: str = Field(default="1.0.0")
+    OPEN_AI_KEY: SecretStr = Field(default=SecretStr(""))
 
     @field_validator("CORS_ORIGINS", "TRUSTED_HOSTS", mode="before")
     @classmethod
